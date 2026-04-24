@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Portfolio de Dieynaba SENE, développeuse FrontEnd & Mobile basée à Dakar. Angular, React Native, JavaScript, UI/UX.">
+  <meta name="author" content="Dieynaba SENE">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#8b5cf6">
+
+  <title>Dieynaba SENE — Portfolio Développeuse FrontEnd & Mobile</title>
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dieynaba SENE — Développeuse FrontEnd & Mobile">
+  <meta property="og:description"
+    content="Portfolio de Dieynaba SENE, développeuse FrontEnd & Mobile basée à Dakar. Angular, React Native, JavaScript, UI/UX.">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dieynaba SENE — Développeuse FrontEnd & Mobile">
+  <meta name="twitter:description"
+    content="Portfolio de Dieynaba SENE, développeuse FrontEnd & Mobile basée à Dakar.">
+
+  <!-- Inline SVG favicon (no HTTP request) -->
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='20' fill='url(%23g)'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-family='Inter,sans-serif' font-size='48' font-weight='800' fill='white'%3EDS%3C/text%3E%3C/svg%3E">
+
+  <!-- Early theme flash prevention (must run before paint) -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('portfolio_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (stored === 'dark' || (!stored && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (_) { }
+    })();
+  </script>
+
+  <!-- Preconnects for CDN resources -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+
+  <!--
+    NOTE: pour passer en production, remplacer le CDN Tailwind par le build :
+    npm install && npm run build
+    puis remplacer ce <script src="https://cdn.tailwindcss.com"> par
+    <link rel="stylesheet" href="assets/css/tailwind.css">
+  -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#f5f3ff', 100: '#ede9fe', 200: '#ddd6fe', 300: '#c4b5fd',
+              400: '#a78bfa', 500: '#8b5cf6', 600: '#7c3aed', 700: '#6d28d9',
+              800: '#5b21b6', 900: '#4c1d95'
+            },
+            dark: {
+              50: '#f8fafc', 100: '#f1f5f9', 200: '#e2e8f0', 300: '#cbd5e1',
+              400: '#94a3b8', 500: '#64748b', 600: '#475569', 700: '#334155',
+              800: '#1e293b', 900: '#0f172a', 950: '#020617'
+            }
+          },
+          screens: { xs: '475px' }
+        }
+      }
+    };
+  </script>
+
+  <!-- Fonts: load only the weights actually used -->
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+
+  <!-- Icons: non-blocking CSS load -->
+  <link rel="preload" as="style"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  </noscript>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="bg-primary text-primary transition-colors duration-300">
+  <!-- Skip to content (accessibility) -->
+  <a href="#main"
+    class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-primary-600 focus:text-white focus:rounded-lg focus:shadow-lg"
+    data-translate="skip_to_content">Aller au contenu</a>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-primary/95 backdrop-blur-md border-b border-color shadow-custom-sm"
+    aria-label="Navigation principale">
+    <div class="container mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Logo (link, not heading) -->
+        <a href="#home" class="flex items-center" aria-label="Dieynaba SENE — Accueil">
+          <span class="text-xl sm:text-2xl font-bold text-gradient-primary">DS.</span>
+        </a>
+
+        <!-- Navigation Desktop -->
+        <div class="hidden md:flex items-center space-x-6 lg:space-x-10">
+          <a href="#home"
+            class="nav-link font-medium text-secondary hover:text-primary transition-colors text-sm lg:text-base"
+            data-translate="accueil">Accueil</a>
+          <a href="#skills"
+            class="nav-link font-medium text-secondary hover:text-primary transition-colors text-sm lg:text-base"
+            data-translate="competences">Compétences</a>
+          <a href="#portfolio"
+            class="nav-link font-medium text-secondary hover:text-primary transition-colors text-sm lg:text-base"
+            data-translate="realisations">Réalisations</a>
+          <a href="#contact"
+            class="nav-link font-medium text-secondary hover:text-primary transition-colors text-sm lg:text-base"
+            data-translate="contact">Contact</a>
+        </div>
+
+        <!-- Contrôles Desktop -->
+        <div class="hidden md:flex items-center space-x-4">
+          <button id="theme-toggle"
+            class="p-2 rounded-lg bg-tertiary hover:bg-border-color transition-colors flex items-center justify-center w-10 h-10"
+            data-translate-aria="toggle_theme" aria-label="Changer de thème">
+            <i id="theme-icon" class="fas fa-moon text-primary-600 text-sm" aria-hidden="true"></i>
+          </button>
+
+          <select id="language-selector"
+            class="px-4 py-2 rounded-lg bg-tertiary border border-color focus:outline-none focus:ring-2 focus:ring-primary-500 text-sm cursor-pointer"
+            aria-label="Langue">
+            <option value="fr">🇫🇷 FR</option>
+            <option value="en">🇬🇧 EN</option>
+          </select>
+        </div>
+
+        <!-- Menu mobile toggle -->
+        <button id="mobile-menu-toggle"
+          class="md:hidden p-2 rounded-lg bg-tertiary hover:bg-border-color transition-colors flex items-center justify-center w-10 h-10"
+          data-translate-aria="open_menu" aria-label="Ouvrir le menu" aria-controls="mobile-menu" aria-expanded="false">
+          <i id="mobile-menu-icon" class="fas fa-bars text-lg" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="mobile-menu-container hidden animate-slideDown">
+      <div class="container mx-auto px-4 sm:px-6 py-6">
+        <div class="flex flex-col space-y-4">
+          <a href="#home"
+            class="font-medium text-secondary hover:text-primary transition-colors py-3 border-b border-color"
+            data-translate="accueil">Accueil</a>
+          <a href="#skills"
+            class="font-medium text-secondary hover:text-primary transition-colors py-3 border-b border-color"
+            data-translate="competences">Compétences</a>
+          <a href="#portfolio"
+            class="font-medium text-secondary hover:text-primary transition-colors py-3 border-b border-color"
+            data-translate="realisations">Réalisations</a>
+          <a href="#contact"
+            class="font-medium text-secondary hover:text-primary transition-colors py-3 border-b border-color"
+            data-translate="contact">Contact</a>
+
+          <div class="pt-4 border-t border-color space-y-4">
+            <div>
+              <label for="mobile-language-selector"
+                class="block text-sm font-medium text-secondary mb-2" data-translate="choose_language">Choisir la
+                langue</label>
+              <select id="mobile-language-selector"
+                class="w-full px-4 py-3 rounded-lg bg-tertiary border border-color focus:outline-none focus:ring-2 focus:ring-primary-500">
+                <option value="fr">🇫🇷 Français</option>
+                <option value="en">🇬🇧 English</option>
+              </select>
+            </div>
+
+            <div>
+              <span class="block text-sm font-medium text-secondary mb-2"
+                data-translate="choose_theme">Choisir le thème</span>
+              <button id="mobile-theme-toggle"
+                class="w-full flex items-center justify-between px-4 py-3 rounded-lg bg-tertiary border border-color hover:bg-border-color transition-colors">
+                <span data-translate="theme">Thème</span>
+                <div class="flex items-center space-x-2">
+                  <span id="mobile-theme-text" data-translate="light_mode">Mode clair</span>
+                  <i id="mobile-theme-icon" class="fas fa-moon text-primary-600" aria-hidden="true"></i>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- Hero -->
+    <section id="home"
+      class="min-h-screen pt-16 sm:pt-20 bg-gradient-to-br from-primary-50 to-primary-100 dark:from-dark-900 dark:to-dark-800">
+      <div class="container mx-auto px-4 sm:px-6 h-full flex items-center">
+        <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+          <div class="space-y-6 lg:space-y-8 animate-fadeInUp">
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 mt-5 rounded-full bg-white/50 dark:bg-dark-700/50 backdrop-blur-sm w-fit">
+              <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-gradient-primary"></span>
+              <span class="font-medium text-xs sm:text-sm" data-translate="greeting">Bonjour, je suis</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold">
+              <span class="block text-gradient-primary" data-translate="me">Dieynaba SENE</span>
+              <span class="block text-xl sm:text-2xl md:text-3xl lg:text-4xl text-secondary mt-2 sm:mt-4"
+                data-translate="footer_title">Développeuse FrontEnd & Mobile</span>
+            </h1>
+
+            <p class="text-sm sm:text-base md:text-lg text-secondary leading-relaxed max-w-xl" data-translate="about">
+              Je crée des expériences web et mobiles modernes avec Angular, React Native et JavaScript. Passionnée par
+              l'innovation et l'excellence technique.
+            </p>
+
+            <div class="flex flex-wrap gap-3 sm:gap-4">
+              <a href="#portfolio"
+                class="px-6 sm:px-8 py-2.5 sm:py-3 gradient-primary text-white font-semibold rounded-lg sm:rounded-xl hover:shadow-xl transition-all duration-300 text-sm sm:text-base flex items-center">
+                <i class="fas fa-code mr-2 text-xs sm:text-sm" aria-hidden="true"></i>
+                <span data-translate="see_projects">Voir mes projets</span>
+              </a>
+              <a href="#contact"
+                class="px-6 sm:px-8 py-2.5 sm:py-3 border border-primary-500 text-primary-600 dark:text-primary-400 font-semibold rounded-lg sm:rounded-xl hover:bg-primary-50 dark:hover:bg-dark-700 transition-colors text-sm sm:text-base flex items-center">
+                <i class="fas fa-paper-plane mr-2 text-xs sm:text-sm" aria-hidden="true"></i>
+                <span data-translate="contact_me">Me contacter</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-6">
+              <div
+                class="text-center p-3 sm:p-4 rounded-lg sm:rounded-xl bg-white/50 dark:bg-dark-700/50 backdrop-blur-sm">
+                <div class="text-lg sm:text-xl md:text-2xl font-bold text-primary-600 dark:text-primary-400">7+</div>
+                <div class="text-xs sm:text-sm text-secondary" data-translate="projects">Projets</div>
+              </div>
+              <div
+                class="text-center p-3 sm:p-4 rounded-lg sm:rounded-xl bg-white/50 dark:bg-dark-700/50 backdrop-blur-sm">
+                <div class="text-lg sm:text-xl md:text-2xl font-bold text-primary-600 dark:text-primary-400">2+</div>
+                <div class="text-xs sm:text-sm text-secondary" data-translate="experience">Ans d'expérience</div>
+              </div>
+              <div
+                class="text-center p-3 sm:p-4 rounded-lg sm:rounded-xl bg-white/50 dark:bg-dark-700/50 backdrop-blur-sm">
+                <div class="text-lg sm:text-xl md:text-2xl font-bold text-primary-600 dark:text-primary-400">100%</div>
+                <div class="text-xs sm:text-sm text-secondary" data-translate="satisfaction">Satisfaction</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative animate-fadeInUp" style="animation-delay: 0.2s">
+            <div class="relative z-10">
+              <div
+                class="w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 mx-auto rounded-xl sm:rounded-2xl overflow-hidden card shadow-custom-lg">
+                <div class="h-full gradient-primary flex items-center justify-center">
+                  <div class="text-center p-6 sm:p-8">
+                    <i class="fas fa-laptop-code text-6xl sm:text-8xl text-white mb-4 sm:mb-6" aria-hidden="true"></i>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white">Web &amp; Mobile</h2>
+                    <p class="text-white/80 mt-2 text-sm sm:text-base">Angular · React Native · JavaScript</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="absolute -top-4 -left-4 w-20 h-20 sm:w-32 sm:h-32 rounded-full bg-gradient-secondary opacity-20 animate-pulse-slow"
+              aria-hidden="true"></div>
+            <div
+              class="absolute -bottom-4 -right-4 w-24 h-24 sm:w-40 sm:h-40 rounded-full bg-primary-300 dark:bg-primary-900/30 opacity-30 animate-pulse-slow"
+              style="animation-delay: 1s" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="absolute bottom-4 sm:bottom-8 left-1/2 transform -translate-x-1/2">
+        <a href="#skills" aria-label="Faire défiler vers les compétences"
+          class="animate-bounce inline-flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/80 dark:bg-dark-700/80 backdrop-blur-sm border border-color">
+          <i class="fas fa-chevron-down text-primary-600 dark:text-primary-400 text-xs sm:text-sm"
+            aria-hidden="true"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="py-16 sm:py-20 lg:py-24 bg-secondary">
+      <div class="container mx-auto px-4 sm:px-6">
+        <div class="text-center mb-12 sm:mb-16">
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4" data-translate="competences">
+            Compétences</h2>
+          <div class="section-divider"></div>
+          <p class="text-secondary text-sm sm:text-base md:text-lg mt-4 sm:mt-6 max-w-2xl mx-auto"
+            data-translate="skills_subtitle">
+            Technologies, frameworks et outils que je maîtrise
+          </p>
+        </div>
+
+        <div class="mb-12 sm:mb-16">
+          <h3 class="text-xl sm:text-2xl font-bold mb-6 sm:mb-8 text-center" data-translate="main_tech">Technologies
+            Principales</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8 max-w-5xl mx-auto">
+            <!-- Angular -->
+            <div class="card p-6 sm:p-8 flex flex-col items-center text-center card-hover">
+              <div
+                class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl sm:rounded-2xl bg-red-50 dark:bg-red-900/20 flex items-center justify-center mb-3 sm:mb-4">
+                <i class="fab fa-angular text-2xl sm:text-3xl md:text-4xl text-red-600 dark:text-red-400"
+                  aria-hidden="true"></i>
+              </div>
+              <h4 class="font-bold text-base sm:text-lg mb-1 sm:mb-2">Angular</h4>
+              <p class="text-secondary text-xs sm:text-sm mb-3 sm:mb-4" data-translate="expert">Expert</p>
+              <div class="skill-bar w-full">
+                <div class="skill-progress bg-gradient-to-r from-red-500 to-pink-500" style="width: 90%"></div>
+              </div>
+            </div>
+
+            <!-- React Native -->
+            <div class="card p-6 sm:p-8 flex flex-col items-center text-center card-hover">
+              <div
+                class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl sm:rounded-2xl bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center mb-3 sm:mb-4">
+                <i class="fab fa-react text-2xl sm:text-3xl md:text-4xl text-blue-500 dark:text-blue-400"
+                  aria-hidden="true"></i>
+              </div>
+              <h4 class="font-bold text-base sm:text-lg mb-1 sm:mb-2">React Native</h4>
+              <p class="text-secondary text-xs sm:text-sm mb-3 sm:mb-4" data-translate="intermediate">Intermédiaire
+              </p>
+              <div class="skill-bar w-full">
+                <div class="skill-progress bg-gradient-to-r from-blue-500 to-cyan-500" style="width: 75%"></div>
+              </div>
+            </div>
+
+            <!-- JavaScript -->
+            <div class="card p-6 sm:p-8 flex flex-col items-center text-center card-hover">
+              <div
+                class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl sm:rounded-2xl bg-yellow-50 dark:bg-yellow-900/20 flex items-center justify-center mb-3 sm:mb-4">
+                <i class="fab fa-js text-2xl sm:text-3xl md:text-4xl text-yellow-500 dark:text-yellow-400"
+                  aria-hidden="true"></i>
+              </div>
+              <h4 class="font-bold text-base sm:text-lg mb-1 sm:mb-2">JavaScript</h4>
+              <p class="text-secondary text-xs sm:text-sm mb-3 sm:mb-4" data-translate="expert">Expert</p>
+              <div class="skill-bar w-full">
+                <div class="skill-progress bg-gradient-to-r from-yellow-500 to-amber-500" style="width: 95%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xl sm:text-2xl font-bold mb-6 sm:mb-8 text-center" data-translate="other_skills">Autres
+            Compétences</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 md:gap-6">
+            <div class="card p-4 sm:p-6 flex flex-col items-center text-center">
+              <div
+                class="w-12 h-12 sm:w-16 sm:h-16 rounded-lg sm:rounded-xl bg-orange-50 dark:bg-orange-900/20 flex items-center justify-center mb-2 sm:mb-3">
+                <i class="fab fa-html5 text-xl sm:text-2xl md:text-3xl text-orange-600 dark:text-orange-400"
+                  aria-hidden="true"></i>
+              </div>
+              <h4 class="font-semibold text-xs sm:text-sm">HTML5</h4>
+            </div>
+            <div class="card p-4 sm:p-6 flex flex-col items-center text-center">
+              <div
+                class="w-12 h-12 sm:w-16 sm:h-16 rounded-lg sm:rounded-xl bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center mb-2 sm:mb-3">
+                <i class="fab fa-css3-alt text-xl sm:text-2xl md:text-3xl text-blue-600 dark:text-blue-400"
+                  aria-hidden="true"></i>
+              </div>
+              <h4 class="font-semibold text-xs sm:text-sm">CSS3</h4>
+            </div>
+            <div class="card p-4 sm:p-6 flex flex-col items-center text-center">
+              <div
+                class="w-12 h-12 sm:w-16 sm:h-16 rounded-lg sm:rounded-xl bg-cyan-50 dark:bg-cyan-900/20 flex items-center justify-center mb-2 sm:mb-3">
+                <i class="fas fa-wind text-xl sm:text-2xl md:text-3xl text-cyan-500 dark:text-cyan-400"
+                  aria-hidden="true"></i>
+              </div>
+              <h4 class="font-semibold text-xs sm:text-sm">Tailwind</h4>
+            </div>
+            <div class="card p-4 sm:p-6 flex flex-col items-center text-center">
+              <div
+                class="w-12 h-12 sm:w-16 sm:h-16 rounded-lg sm:rounded-xl bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center mb-2 sm:mb-3">
+                <i class="fas fa-code text-xl sm:text-2xl md:text-3xl text-blue-600 dark:text-blue-400"
+                  aria-hidden="true"></i>
+              </div>
+              <h4 class="font-semibold text-xs sm:text-sm">TypeScript</h4>
+            </div>
+            <div class="card p-4 sm:p-6 flex flex-col items-center text-center">
+              <div
+                class="w-12 h-12 sm:w-16 sm:h-16 rounded-lg sm:rounded-xl bg-orange-50 dark:bg-orange-900/20 flex items-center justify-center mb-2 sm:mb-3">
+                <i class="fab fa-git-alt text-xl sm:text-2xl md:text-3xl text-orange-600 dark:text-orange-400"
+                  aria-hidden="true"></i>
+              </div>
+              <h4 class="font-semibold text-xs sm:text-sm">Git</h4>
+            </div>
+            <div class="card p-4 sm:p-6 flex flex-col items-center text-center">
+              <div
+                class="w-12 h-12 sm:w-16 sm:h-16 rounded-lg sm:rounded-xl bg-purple-50 dark:bg-purple-900/20 flex items-center justify-center mb-2 sm:mb-3">
+                <i class="fab fa-figma text-xl sm:text-2xl md:text-3xl text-purple-600 dark:text-purple-400"
+                  aria-hidden="true"></i>
+              </div>
+              <h4 class="font-semibold text-xs sm:text-sm">Figma</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="py-16 sm:py-20 lg:py-24 bg-primary">
+      <div class="container mx-auto px-4 sm:px-6">
+        <div class="text-center mb-12 sm:mb-16">
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4" data-translate="realisations">
+            Réalisations</h2>
+          <div class="section-divider"></div>
+          <p class="text-secondary text-sm sm:text-base md:text-lg mt-4 sm:mt-6 max-w-2xl mx-auto"
+            data-translate="portfolio_subtitle">
+            Découvrez mes projets récents et réalisations professionnelles
+          </p>
+        </div>
+
+        <!-- Filters -->
+        <div class="flex justify-center mb-8 sm:mb-12">
+          <div class="inline-flex flex-wrap justify-center gap-1 sm:gap-2 rounded-xl bg-tertiary p-1" role="tablist"
+            aria-label="Filtres de projets">
+            <button type="button"
+              class="filter-btn active px-4 sm:px-6 py-2 rounded-lg font-medium transition-colors text-xs sm:text-sm"
+              data-filter="all" data-translate="all_projects" aria-pressed="true">Tous</button>
+            <button type="button"
+              class="filter-btn px-4 sm:px-6 py-2 rounded-lg font-medium text-secondary hover:text-primary transition-colors text-xs sm:text-sm"
+              data-filter="design" data-translate="design" aria-pressed="false">Design</button>
+            <button type="button"
+              class="filter-btn px-4 sm:px-6 py-2 rounded-lg font-medium text-secondary hover:text-primary transition-colors text-xs sm:text-sm"
+              data-filter="web" data-translate="web_projects" aria-pressed="false">Web</button>
+            <button type="button"
+              class="filter-btn px-4 sm:px-6 py-2 rounded-lg font-medium text-secondary hover:text-primary transition-colors text-xs sm:text-sm"
+              data-filter="mobile" data-translate="mobile_projects" aria-pressed="false">Mobile</button>
+            <button type="button"
+              class="filter-btn px-4 sm:px-6 py-2 rounded-lg font-medium text-secondary hover:text-primary transition-colors text-xs sm:text-sm"
+              data-filter="fullstack" data-translate="fullstack_projects" aria-pressed="false">Full Stack</button>
+          </div>
+        </div>
+
+        <!-- Projects grid (populated by app.js) -->
+        <div id="portfolio-grid"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8"></div>
+
+        <!-- Portfolio stats -->
+        <div class="mt-12 sm:mt-16 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6">
+          <div class="card p-4 sm:p-6 text-center">
+            <div class="text-xl sm:text-2xl md:text-3xl font-bold text-gradient-primary mb-1 sm:mb-2">7</div>
+            <div class="text-secondary text-xs sm:text-sm" data-translate="total_projects">Projets</div>
+          </div>
+          <div class="card p-4 sm:p-6 text-center">
+            <div class="text-xl sm:text-2xl md:text-3xl font-bold text-gradient-primary mb-1 sm:mb-2">2+</div>
+            <div class="text-secondary text-xs sm:text-sm" data-translate="years_experience">Années d'expérience
+            </div>
+          </div>
+          <div class="card p-4 sm:p-6 text-center">
+            <div class="text-xl sm:text-2xl md:text-3xl font-bold text-gradient-primary mb-1 sm:mb-2">3+</div>
+            <div class="text-secondary text-xs sm:text-sm" data-translate="technologies">Technologies</div>
+          </div>
+          <div class="card p-4 sm:p-6 text-center">
+            <div class="text-xl sm:text-2xl md:text-3xl font-bold text-gradient-primary mb-1 sm:mb-2">100%</div>
+            <div class="text-secondary text-xs sm:text-sm" data-translate="client_satisfaction">Satisfaction client
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact"
+      class="py-16 sm:py-20 lg:py-24 bg-gradient-to-br from-primary-50 to-primary-100 dark:from-dark-900 dark:to-dark-800">
+      <div class="container mx-auto px-4 sm:px-6">
+        <div class="text-center mb-12 sm:mb-16">
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4" data-translate="contact">Contact</h2>
+          <div class="section-divider"></div>
+          <p class="text-secondary text-sm sm:text-base md:text-lg mt-4 sm:mt-6 max-w-2xl mx-auto"
+            data-translate="contact_subtitle">
+            Discutons de votre prochain projet ou opportunité de collaboration
+          </p>
+        </div>
+
+        <div class="max-w-6xl mx-auto">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            <div class="card p-4 sm:p-6 text-center card-hover">
+              <div
+                class="w-12 h-12 sm:w-16 sm:h-16 rounded-lg sm:rounded-2xl gradient-primary flex items-center justify-center mx-auto mb-3 sm:mb-6">
+                <i class="fas fa-envelope text-lg sm:text-2xl text-white" aria-hidden="true"></i>
+              </div>
+              <h3 class="font-bold text-base sm:text-lg mb-2 sm:mb-3" data-translate="contact_email">Email</h3>
+              <!-- TODO: replace with real email (currently placeholder @example.com) -->
+              <p class="text-secondary text-xs sm:text-sm mb-3 sm:mb-4 contact-info">
+                senedieynaba87@example.com
+              </p>
+              <a href="mailto:senedieynaba87@example.com"
+                class="inline-flex items-center gap-1.5 sm:gap-2 text-primary-600 dark:text-primary-400 font-medium hover:underline text-xs sm:text-sm">
+                <span data-translate="send_email">Envoyer un email</span>
+                <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i>
+              </a>
+            </div>
+
+            <div class="card p-4 sm:p-6 text-center card-hover">
+              <div
+                class="w-12 h-12 sm:w-16 sm:h-16 rounded-lg sm:rounded-2xl gradient-secondary flex items-center justify-center mx-auto mb-3 sm:mb-6">
+                <i class="fas fa-phone text-lg sm:text-2xl text-white" aria-hidden="true"></i>
+              </div>
+              <h3 class="font-bold text-base sm:text-lg mb-2 sm:mb-3" data-translate="contact_phone">Téléphone</h3>
+              <p class="text-secondary text-xs sm:text-sm mb-3 sm:mb-4 contact-info">+221 78 123 64 11</p>
+              <a href="tel:+221781236411"
+                class="inline-flex items-center gap-1.5 sm:gap-2 text-primary-600 dark:text-primary-400 font-medium hover:underline text-xs sm:text-sm">
+                <span data-translate="call_me">M'appeler</span>
+                <i class="fas fa-phone-alt text-xs" aria-hidden="true"></i>
+              </a>
+            </div>
+
+            <div class="card p-4 sm:p-6 text-center card-hover">
+              <div
+                class="w-12 h-12 sm:w-16 sm:h-16 rounded-lg sm:rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center mx-auto mb-3 sm:mb-6">
+                <i class="fas fa-map-marker-alt text-lg sm:text-2xl text-white" aria-hidden="true"></i>
+              </div>
+              <h3 class="font-bold text-base sm:text-lg mb-2 sm:mb-3" data-translate="contact_location">Localisation
+              </h3>
+              <p class="text-secondary text-xs sm:text-sm mb-3 sm:mb-4" data-translate="location">Dakar, Sénégal</p>
+              <div class="text-secondary text-xs sm:text-sm">
+                <i class="fas fa-globe-africa" aria-hidden="true"></i>
+                <span data-translate="west_africa">Afrique de l'Ouest</span>
+              </div>
+            </div>
+
+            <div class="card p-4 sm:p-6 text-center card-hover">
+              <div
+                class="w-12 h-12 sm:w-16 sm:h-16 rounded-lg sm:rounded-2xl bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center mx-auto mb-3 sm:mb-6">
+                <i class="fab fa-linkedin-in text-lg sm:text-2xl text-white" aria-hidden="true"></i>
+              </div>
+              <h3 class="font-bold text-base sm:text-lg mb-2 sm:mb-3" data-translate="contact_linkedin">LinkedIn</h3>
+              <p class="text-secondary text-xs sm:text-sm mb-3 sm:mb-4" data-translate="professional_profile">Profil
+                professionnel</p>
+              <a href="https://www.linkedin.com/in/dieynaba-sene-53610818a" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 sm:gap-2 text-primary-600 dark:text-primary-400 font-medium hover:underline text-xs sm:text-sm">
+                <span data-translate="view_profile">Voir le profil</span>
+                <i class="fas fa-external-link-alt text-xs" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="text-center mt-8 sm:mt-12">
+            <div
+              class="inline-flex items-center gap-2 sm:gap-3 px-4 sm:px-6 py-2 sm:py-3 rounded-full bg-white/80 dark:bg-dark-700/80 backdrop-blur-sm border border-color">
+              <span
+                class="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-gradient-to-r from-green-400 to-emerald-400 animate-pulse"
+                aria-hidden="true"></span>
+              <span class="font-medium text-xs sm:text-sm" data-translate="available_now">Disponible pour de
+                nouvelles opportunités</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-tertiary py-8 sm:py-12 border-t border-color">
+    <div class="container mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="mb-6 md:mb-0 text-center md:text-left">
+          <p class="text-xl sm:text-2xl font-bold text-gradient-primary mb-1 sm:mb-2">Dieynaba SENE</p>
+          <p class="text-secondary text-xs sm:text-sm" data-translate="footer_title">Développeuse FrontEnd & Mobile</p>
+        </div>
+
+        <div class="flex space-x-4 sm:space-x-6">
+          <a href="https://www.linkedin.com/in/dieynaba-sene-53610818a" target="_blank" rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            class="w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-white dark:bg-dark-700 flex items-center justify-center hover:bg-primary-50 dark:hover:bg-dark-600 transition-colors border border-color">
+            <i class="fab fa-linkedin-in text-primary-600 dark:text-primary-400 text-sm sm:text-base"
+              aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="border-t border-color mt-6 sm:mt-8 pt-6 sm:pt-8 text-center">
+        <p class="text-secondary text-xs sm:text-sm">
+          <span data-translate="copyright">&copy; 2025 Dieynaba SENE. Tous droits réservés.</span>
+          <span class="mx-1 sm:mx-2">•</span>
+          <span data-translate="location">Dakar, Sénégal</span>
+        </p>
+        <p class="text-secondary text-xs mt-1 sm:mt-2">
+          <span data-translate="made_with">Fait avec</span>
+          <i class="fas fa-heart text-red-500 mx-1 text-xs" aria-hidden="true"></i>
+          <span data-translate="and">et</span>
+          <i class="fas fa-code text-primary-600 mx-1 text-xs" aria-hidden="true"></i>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+
+</html>

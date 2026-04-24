@@ -1,0 +1,13 @@
+{
+  "name": "portfolio-dieynaba-sene",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio Dieynaba SENE",
+  "scripts": {
+    "build": "tailwindcss -i ./assets/css/input.css -o ./assets/css/tailwind.css --minify",
+    "dev": "tailwindcss -i ./assets/css/input.css -o ./assets/css/tailwind.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.0"
+  }
+}
