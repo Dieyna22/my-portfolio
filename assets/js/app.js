@@ -115,19 +115,19 @@ const TRANSLATIONS = {
 // ===================== PROJECTS DATA =====================
 const PROJECTS = [
   {
-    id: 'senteur-dakar',
+    id: 'sites-vitrines',
     category: 'design',
-    title: 'Senteur De Dakar',
+    title: { fr: 'Sites vitrines', en: 'Showcase websites' },
     badge: 'Figma',
     color: 'rose',
-    icon: 'fas fa-fire',
+    icon: 'fas fa-store',
     gradient: 'from-rose-400 to-amber-500',
     link: 'https://www.figma.com/design/sSrCQc7SCRG9HIKJe1rIXT/mes-designs?node-id=0-1',
     linkIcon: 'fab fa-figma',
     linkLabel: { fr: 'Voir le design', en: 'View design' },
     description: {
-      fr: "Design d'un site vitrine pour une marque de bougies parfumées. Maquette UI/UX élégante mettant en valeur les produits.",
-      en: "Design for a scented-candle brand's showcase site. Elegant UI/UX mockup highlighting the products."
+      fr: "Maquettes UI/UX de sites vitrines pour des marques et entreprises, pensées pour mettre en valeur leurs produits et services.",
+      en: "UI/UX mockups of showcase websites for brands and businesses, designed to highlight their products and services."
     },
     date: { fr: '2025 · Personnel', en: '2025 · Personal' },
     tags: [
@@ -135,6 +135,85 @@ const PROJECTS = [
       'Figma',
       { fr: 'Site vitrine', en: 'Showcase' },
       'Branding'
+    ]
+  },
+  {
+    id: 'kaay-entreprendre-design',
+    category: 'design',
+    title: 'Kaay Entreprendre',
+    badge: 'Figma',
+    color: 'amber',
+    icon: 'fab fa-figma',
+    image: 'assets/img/projects/entreprendre.png',
+    gradient: 'from-amber-500 to-orange-500',
+    link: 'https://www.figma.com/file/aqwX3ZK45sTgmdhbwwBl9k/KaayEntreprendre?type=design&mode=design',
+    linkIcon: 'fab fa-figma',
+    linkLabel: { fr: 'Voir le design', en: 'View design' },
+    description: {
+      fr: "Design de la plateforme Kaay Entreprendre dédiée à l'accompagnement des entrepreneurs.",
+      en: "Design of the Kaay Entreprendre platform, dedicated to supporting entrepreneurs."
+    },
+    date: { fr: '2023 · Simplon', en: '2023 · Simplon' },
+    tags: [
+      'UI/UX',
+      'Figma',
+      { fr: 'Entrepreneuriat', en: 'Entrepreneurship' }
+    ]
+  },
+  {
+    id: 'andandoo-design',
+    category: 'design',
+    title: 'Covoiturage àndandoo',
+    badge: 'Figma',
+    color: 'green',
+    icon: 'fab fa-figma',
+    image: 'assets/img/projects/covoiturage.png',
+    gradient: 'from-green-500 to-emerald-500',
+    link: 'https://www.figma.com/file/G2iFARqaDsliki5QHNerEG/Application-de-covoiturage%3A-%C3%A0ndandoo?type=design&node-id=42-22934&mode=design',
+    linkIcon: 'fab fa-figma',
+    linkLabel: { fr: 'Voir le design', en: 'View design' },
+    description: {
+      fr: "Maquette de l'application de covoiturage àndandoo : recherche de trajets, réservation et profil.",
+      en: "Mockup of the àndandoo carpooling app: ride search, booking and profile."
+    },
+    date: { fr: '2024 · Simplon', en: '2024 · Simplon' },
+    tags: [
+      'UI/UX',
+      'Figma',
+      { fr: 'App Mobile', en: 'Mobile App' },
+      { fr: 'Covoiturage', en: 'Carpooling' }
+    ]
+  },
+  {
+    id: 'linguere-drive',
+    category: 'mobile fullstack',
+    title: 'Linguère Drive',
+    badge: 'React Native',
+    color: 'pink',
+    icon: 'fas fa-car-side',
+    logo: 'assets/img/projects/linguere-drive.png',
+    gradient: 'from-pink-500 to-rose-500',
+    link: 'https://lingueredrive.netlify.app/',
+    linkIcon: 'fas fa-external-link-alt',
+    linkLabel: { fr: 'Site web', en: 'Website' },
+    extraLinks: [
+      {
+        link: 'https://lingueredrive.expo.app/pwa/install',
+        linkIcon: 'fas fa-download',
+        linkLabel: { fr: "Installer l'app", en: 'Install the app' }
+      }
+    ],
+    description: {
+      fr: "Application de covoiturage 100% féminin au Sénégal : identité vérifiée, réservation de trajets, messagerie sécurisée et bouton SOS. Disponible en PWA.",
+      en: "Women-only carpooling app in Senegal: verified identity, ride booking, secure messaging and an SOS button. Available as a PWA."
+    },
+    date: { fr: '2026 · Personnel', en: '2026 · Personal' },
+    tags: [
+      'React Native',
+      'Expo',
+      'Laravel',
+      'PWA',
+      { fr: 'Covoiturage', en: 'Carpooling' }
     ]
   },
   {
@@ -448,37 +527,46 @@ class ProjectRenderer {
     const desc = escapeHtml(tv(p.description, lang));
     const date = escapeHtml(tv(p.date, lang));
     const badge = escapeHtml(tv(p.badge, lang));
-    const linkLabel = escapeHtml(tv(p.linkLabel, lang));
     const c = p.color;
 
     const tagsHtml = p.tags.map((tag) =>
       `<span class="px-2 py-0.5 bg-tertiary text-xs rounded">${escapeHtml(tv(tag, lang))}</span>`
     ).join('');
 
-    const link = p.link
-      ? `<a href="${escapeHtml(p.link)}" target="_blank" rel="noopener noreferrer"
-           class="px-3 py-1.5 bg-white text-${c}-600 font-semibold rounded-lg hover:bg-gray-100 transition-colors text-xs sm:text-sm inline-flex items-center">
-           <i class="${p.linkIcon} mr-1.5" aria-hidden="true"></i>
-           <span>${linkLabel}</span>
-         </a>`
-      : `<span class="px-3 py-1.5 bg-white/60 text-${c}-600 font-semibold rounded-lg text-xs sm:text-sm inline-flex items-center">
-           <i class="${p.linkIcon} mr-1.5" aria-hidden="true"></i>
-           <span>${linkLabel}</span>
-         </span>`;
+    const renderLink = ({ link, linkIcon, linkLabel }) => {
+      const label = escapeHtml(tv(linkLabel, lang));
+      return link
+        ? `<a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer"
+             class="px-3 py-1.5 bg-white text-${c}-600 font-semibold rounded-lg hover:bg-gray-100 transition-colors text-xs sm:text-sm inline-flex items-center">
+             <i class="${linkIcon} mr-1.5" aria-hidden="true"></i>
+             <span>${label}</span>
+           </a>`
+        : `<span class="px-3 py-1.5 bg-white/60 text-${c}-600 font-semibold rounded-lg text-xs sm:text-sm inline-flex items-center">
+             <i class="${linkIcon} mr-1.5" aria-hidden="true"></i>
+             <span>${label}</span>
+           </span>`;
+    };
+    const links = [p, ...(p.extraLinks || [])].map(renderLink).join('');
 
     return `
       <article class="portfolio-item ${p.category} project-card group" data-id="${escapeHtml(p.id)}">
         <div class="card overflow-hidden h-full card-hover">
           <div class="relative h-40 sm:h-48 overflow-hidden">
-            <div class="h-full bg-gradient-to-br ${p.gradient} flex items-center justify-center">
-              <i class="${p.icon} text-4xl sm:text-6xl text-white" aria-hidden="true"></i>
-            </div>
+            ${p.image
+              ? `<img src="${escapeHtml(p.image)}" alt="${title}" loading="lazy" width="800" height="600"
+                   class="h-full w-full object-cover">`
+              : `<div class="h-full bg-gradient-to-br ${p.gradient} flex items-center justify-center">
+                   ${p.logo
+                     ? `<img src="${escapeHtml(p.logo)}" alt="" loading="lazy" width="256" height="256"
+                          class="h-20 w-20 sm:h-24 sm:w-24 rounded-2xl shadow-lg">`
+                     : `<i class="${p.icon} text-4xl sm:text-6xl text-white" aria-hidden="true"></i>`}
+                 </div>`}
             <div class="project-overlay">
               <div class="w-full">
                 <span class="px-3 py-1 bg-${c}-100 text-${c}-800 text-xs font-semibold rounded-full mb-2 inline-block">
                   ${badge}
                 </span>
-                <div class="mt-2">${link}</div>
+                <div class="mt-2 flex flex-wrap gap-2">${links}</div>
               </div>
             </div>
           </div>
@@ -621,6 +709,11 @@ class PortfolioApp {
     // but renderer was not yet created at that point)
     this.renderer.render(this.language.language);
     this.filter.activate('all');
+
+    // Project counters follow the PROJECTS list
+    $$('[data-project-count]').forEach((el) => {
+      el.textContent = `${PROJECTS.length}${el.dataset.suffix || ''}`;
+    });
 
     this.animations = new ScrollAnimations();
 
